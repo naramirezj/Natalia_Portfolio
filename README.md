@@ -1,78 +1,115 @@
 # Natalia Portfolio
-React + Tailwind based portfolio. Showcasing my experience and projects. Check it out: https://nataliaramirezjimenez.com/
-## Local development
+
+Personal portfolio for Natalia Ramirez Jimenez, showcasing software engineering experience, community involvement, writing, visual art, photography, and recognition.
+
+**Website:** [nataliaramirezjimenez.com](https://nataliaramirezjimenez.com/)
+
+## Overview
+
+The frontend is a React single-page application built with Vite and Tailwind CSS. React Router provides separate pages for each portfolio area. Shared navigation, typography, and a dark blue, purple, and pink visual theme connect the pages.
+
+Features include interactive project filters, hover effects, an image gallery with enlarged artwork views, downloadable writing, race results, and an interactive essay about trustworthy AI evaluation. A separate TypeScript service powers the portfolio chatbot.
+
+## Technology
+
+- **Frontend:** React 18, React Router, Vite, Tailwind CSS, and React Markdown.
+- **Backend:** Node.js, TypeScript, Express, and Google GenAI.
+- **Hosting:** Static frontend on Hostinger; chatbot API on Render.
+
+## Project structure
+
+```text
+src/
+  App.jsx                 Application shell and routes
+  pages/                  Home, Engineering, Writing, Art, Awards, About, and Essay
+  components/             Shared interface and interactive components
+    layout/               Page headers and route scroll behavior
+  data/                   Navigation and portfolio content records
+  constants/              Project and technology data
+  assets/                 Bundled images and icons
+  index.css               Global styles and responsive layouts
+public/
+  .htaccess               Apache/LiteSpeed fallback for client-side routes
+  about/                  About and recognition images
+  gallery/                Artwork, photographs, and gallery manifest
+  writing/                Downloadable papers
+agent-server/
+  src/                    Chat API and backend implementation
+  knowledge/              Portfolio context used by the chatbot
+scripts/                  Local asset import utilities
+```
+
+## Pages
+
+| Route | Content |
+| --- | --- |
+| `/` | Introduction, chatbot, portfolio overview, and selected skills |
+| `/engineering` | Professional experience, projects, and technical toolkit |
+| `/writing` | Community & Writing: college papers, conference talks, and research notebook |
+| `/writing/beyond-accuracy` | Interactive draft on trustworthy AI agent evaluation |
+| `/art` | Paintings and photography with category filters and an image viewer |
+| `/awards` | Technical recognition, academic honors, leadership, publications, and running |
+| `/about` | Background and interests in engineering, art, and photography |
+
+## Local setup
+
+Requirements: Node.js 22.12 or later and npm.
+
+From the repository root:
 
 ```sh
-npm install
+npm ci
 npm run dev
-npm run build
 ```
 
-Routes: `/`, `/engineering`, `/writing`, `/writing/beyond-accuracy`, `/art`, `/awards`, `/about`.
-Production hosting must rewrite unknown routes to `index.html` for React Router deep links.
+Vite prints the local preview URL, normally `http://localhost:5173`.
 
-## Add art or photography
+### Chat API
 
-From this repository, import a local image:
+The frontend can run independently. Live chatbot responses require the backend service and a Google GenAI API key.
+
+Create `agent-server/.env` with:
+
+```dotenv
+GEMINI_API_KEY=your-api-key
+PORT=8080
+FRONTEND_ORIGIN=http://localhost:5173
+```
+
+Then start the service in a separate terminal:
 
 ```sh
-npm run art:add -- "/absolute/path/photo.jpg" "Evening light" "Photography" "Warm evening light falling across a city street" 2026 "An evening walk through the city."
+cd agent-server
+npm ci
+npm run dev
 ```
 
-Use `Paintings` or `Photography`. JPEG, PNG, WebP, and AVIF are supported, up to 15 MB. Prefer compressed web images. The command copies the original into `public/gallery/` under a unique filename and appends its title, category, alt text, optional year, and optional display description to `public/gallery/manifest.json`. Review `/art`, then commit both the image and manifest and deploy through your existing hosting workflow. This is a repository import workflow, not a browser upload service; visitors cannot modify the collection. Edit the manifest to change captions, reorder, or remove entries. Keep descriptive alt text for accessibility. No sample art is presented as your work.
+The frontend uses `http://localhost:8080` by default. To connect to another backend, set `VITE_AGENT_API_URL` in a root `.env.local` file and restart Vite. The backend's default port is `10000` when `PORT` is not specified; the local configuration above aligns it with the frontend default.
 
-## Editing content
+Environment files are excluded from version control. Only the public API URL belongs in frontend configuration; provider credentials remain on the backend.
 
-- Navigation: `src/data/siteNavigation.js` (legacy `navLinks` re-exports remain compatible).
-- Career: `src/data/experience.js`.
-- Projects and toolkit: `src/constants/index.js`.
-- Essay: `src/pages/Essay.jsx`. This is an editorial draft for review; calculator and scenarios are illustrative, not research findings.
-- Shared appearance: design tokens and portfolio styles in `src/index.css`.
+## Production build
 
-## Chat assistant
-
-The existing assistant calls `${VITE_AGENT_API_URL}/api/chat`, defaulting to `http://localhost:8080`. Run the backend using `agent-server/README.md`. Set `VITE_AGENT_API_URL` to your deployed HTTPS backend for production and configure its allowed frontend origin. API keys belong only on the backend. The frontend displays an unavailable message when the backend cannot be reached; frontend build validation does not verify live AI responses.
-
-## Change gallery titles and descriptions
-
-All display images are in `public/gallery/`. Your original source folder is `/Users/nataliaramirez/Desktop/PortfolioPhotos/`; originals are not moved by the importer. Use `npm run art:add` above to register a new image, or provide a source folder path for a batch import. Simply copying an image into the gallery does not add its manifest entry.
-
-Edit `public/gallery/manifest.json`. Each image has these fields:
-
-```json
-{
-  "title": "Oslo at sunset",
-  "category": "Photography",
-  "alt": "The Oslo Opera House and waterfront beneath a golden evening sky.",
-  "year": "",
-  "src": "/gallery/osloopera.jpg",
-  "description": "Your caption or story about this photograph."
-}
+```sh
+npm run build
+npm run preview
 ```
 
-`title` is the visible name. `description` is the visible caption on the card and in the enlarged viewer; leave it empty to hide it. `alt` describes the image for screen readers. Keep `src` unchanged when editing captions. Use `Paintings` for artwork or `Photography` for photos. JSON needs double quotes and commas between entries; do not add a comma after the last field. Refresh `/art` after saving the manifest.
+`npm run build` generates the static website in `dist/`. `npm run preview` serves that output locally for review. Vite embeds frontend environment variables at build time, so `VITE_AGENT_API_URL` must contain the production HTTPS API URL before building for deployment.
 
-## College writing and conference talks
+The backend has its own build and start commands in `agent-server/`:
 
-The `/writing` page includes three college works with original PDFs, two conference workshop summaries, and the interactive research notebook. Entries and summaries live in `src/data/writing.js`; downloadable papers live in `public/writing/`.
+```sh
+npm run build
+npm start
+```
 
-The neuroscience paper retains its coauthor credit. The Keynote file is another version of the 2025 talk, not an extra entry. Both presentation sources contain confidentiality labels in their contents or template, so the source decks are not copied into `public/`. Talks currently appear as summaries without slide downloads. Add `slidesUrl` or `recordingUrl` only for materials approved for sharing. The 2026 talk uses its year because the numeric cover date is ambiguous.
+## Deployment
 
-## Deploy the static frontend to Hostinger
+For static hosting, deploy the **contents** of `dist/` to the domain's document root. On Hostinger's File Manager hosting, this is typically `public_html`. The directory must contain `index.html`, `assets/`, and the copied public asset folders directly, without an extra `dist` directory.
 
-This workflow is for an existing custom HTML/static website managed through Hostinger File Manager. Hostinger's managed Node.js/Git deployment uses a different workflow.
+The build includes `public/.htaccess` for Apache/LiteSpeed client-side routing. Preserve that hidden file when packaging or uploading the build, and retain any existing domain or HTTPS redirect rules. Other hosting platforms need an equivalent fallback to `index.html` for routes that do not match a file or directory.
 
-1. Run `npm run build` in the repository. Vite reads the local production environment at build time. The frontend's `VITE_AGENT_API_URL` must point to the deployed HTTPS chatbot backend; API keys stay on the backend.
-2. Package the **contents** of `dist/`, including its hidden `.htaccess`, into a ZIP. `index.html` must be at the ZIP root, alongside `assets/`, `gallery/`, `about/`, and `writing/`.
-3. In Hostinger hPanel, open **Websites**, manage the portfolio's domain, and open **File Manager**. Open that domain's `public_html` directory.
-4. Download a backup of the current website, including its `.htaccess`, before replacing files. Preserve `.well-known` and any host-managed or unrelated files. Review existing `.htaccess` rules; retain domain/HTTPS redirects and add this project's SPA fallback after those redirects.
-5. Upload and extract the build ZIP inside `public_html`, allowing replacement of the previous frontend's matching files. If extraction creates a subfolder, move its contents up: the final path must be `public_html/index.html`, not `public_html/dist/index.html`. Remove a previous default `index.php` only if it is the old site's entry file; it may otherwise take precedence over `index.html`.
-6. Confirm `public_html/.htaccess` includes the route fallback from `public/.htaccess`. If File Manager has a **Deploy** button, click it after reviewing the changes. Older File Manager versions apply saved changes directly.
-7. Open the HTTPS domain in a private window. Test `/engineering`, `/writing`, `/writing/beyond-accuracy`, `/art`, `/awards`, and `/about`, including a refresh on each route. Check image viewing, PDF links, and a chatbot question. Clear Hostinger/CDN/browser caches if the previous version remains visible.
-8. Remove the uploaded ZIP from the public directory after extraction. Keep your backup downloaded locally rather than accessible under `public_html`.
+The frontend and chatbot API are deployed separately. Production API access requires the backend's `FRONTEND_ORIGIN` to match the frontend origin. After deployment, verify direct page navigation, refreshes on nested routes, gallery images, PDF links, and chatbot connectivity.
 
-The ZIP deploys only the frontend. The chatbot remains on Render. Deploy the updated `agent-server/knowledge/` changes to that backend separately, using the correct branch, and ensure its `FRONTEND_ORIGIN` matches the live site's origin (including `www` if used). Pushing a branch alone does not update Hostinger unless you have configured Git-based deployment there.
-
-Official Hostinger references:
-- https://www.hostinger.com/support/4548688-basic-actions-in-the-file-manager-in-hostinger/
-- https://www.hostinger.com/support/1583307-how-to-create-an-htaccess-file-at-hostinger/
+Hostinger references: [File Manager](https://www.hostinger.com/support/4548688-basic-actions-in-the-file-manager-in-hostinger/) and [.htaccess configuration](https://www.hostinger.com/support/1583307-how-to-create-an-htaccess-file-at-hostinger/).
