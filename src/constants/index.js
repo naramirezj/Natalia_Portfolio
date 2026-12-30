@@ -1,11 +1,6 @@
 import {
-    mobile,
-    backend,
-    creator,
-    web,
     javascript,
     typescript,
-    html,
     css,
     java,
     ember,
@@ -30,32 +25,7 @@ import {
     portfolio_optimization_ml
   } from "../assets";
   
-  export const navLinks = [
-    {
-      id: "about",
-      title: "About",
-    },
-    {
-      id: "skills",
-      title: "Skills",
-    },
-    {
-      id: "works",
-      title: "Works",
-    },
-    {
-      id: "experience",
-      title: "Experience",
-    },
-    {
-      id: "nataliaAgent",
-      title: "Natalia AI"
-    },
-    {
-      id: "contact",
-      title: "Contact",
-    },
-  ];
+  export { navLinks } from "../data/siteNavigation";
   
   const services = [
     {

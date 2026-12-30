@@ -1,0 +1,10 @@
+# React Router fallback for Hostinger Apache/LiteSpeed static hosting.
+# Existing assets, images, PDFs, and directories are served normally.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

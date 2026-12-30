@@ -85,3 +85,6 @@ coverage/
 # =========================
 .cache
 .next
+
+# Locally packaged production upload
+hostinger-build.zip

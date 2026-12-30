@@ -69,6 +69,7 @@ const RecruiterAgent = () => {
 
     try {
       const response = await fetch(`${API_URL}/api/chat`, {
+        signal: AbortSignal.timeout(30000),
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -91,14 +92,14 @@ const RecruiterAgent = () => {
 
       setMessages((prev) => [...prev, assistantMessage]);
     } catch (err) {
-      setError(err.message || "Unexpected error occurred.");
+      setError("The assistant is unavailable right now. Please try again or contact Natalia at naramirezjim@gmail.com.");
     } finally {
       setLoading(false);
     }
   };
 
   const handleKeyDown = (e) => {
-    if (e.key === "Enter") {
+    if (e.key === "Enter" && !e.nativeEvent.isComposing) {
       sendMessage();
     }
   };
@@ -118,7 +119,7 @@ const RecruiterAgent = () => {
           Ask Natalia AI
         </h2>
         <p className="text-secondary mt-2 text-sm sm:text-base max-w-2xl">
-          A recruiter-friendly assistant trained on Natalia&apos;s portfolio,
+          A quick way to explore Natalia&apos;s portfolio,
           experience, and selected work.
         </p>
       </div>
@@ -137,6 +138,8 @@ const RecruiterAgent = () => {
 
       <div
         ref={chatContainerRef}
+        role="log"
+        aria-label="Conversation with Natalia AI"
         className="bg-black-100 rounded-xl p-4 sm:p-4 h-[380px] sm:h-[420px] overflow-y-auto flex flex-col gap-3"
       >
         {messages.map((message, index) => (
@@ -172,6 +175,8 @@ const RecruiterAgent = () => {
       <div className="mt-4 flex flex-col sm:flex-row gap-3">
         <input
           type="text"
+          aria-label="Your question for Natalia AI"
+          maxLength={2000}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
@@ -181,7 +186,7 @@ const RecruiterAgent = () => {
 
         <button
           onClick={sendMessage}
-          disabled={loading}
+          disabled={loading || !input.trim()}
           className="bg-[#93278f] text-white px-6 py-3 rounded-xl font-medium hover:opacity-90 transition disabled:opacity-60 w-full sm:w-auto"
         >
           Send
@@ -189,7 +194,7 @@ const RecruiterAgent = () => {
       </div>
 
       {error && (
-        <p className="text-red-400 mt-3 text-sm">
+        <p role="alert" className="text-red-400 mt-3 text-sm">
           Error: {error}
         </p>
       )}
