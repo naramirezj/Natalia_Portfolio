@@ -2,6 +2,8 @@
 
 Hello! My name is Natalia Ramirez. I am a full-stack software engineer working on the Genesys Cloud platform, a global cloud communications system used by more than two million of users. I currently live in Washington, D.C.
 
+I have accepted an internal move to the Genesys WEM AI/ML engineering team, effective January 1, 2027, as an incoming Software Development Engineer, AI/ML.
+
 Professionally, I specialize in building distributed backend systems and cloud services, cnnecting them to React and Ember.js UIs. I work extensively with Java Spring Boot microservices, AWS infrastructure, and real-time data pipelines. My work focuses on reliable, scalable systems that support global telephony infrastructure and partner integrations.
 
 Outside of engineering, I enjoy an active and creative lifestyle. Running is one of my biggest passions. I regularly participate in 5K races and have been training for my first half marathon. I also enjoy cycling around Washington, D.C., especially along city trails and parks.

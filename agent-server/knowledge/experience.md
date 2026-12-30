@@ -1,6 +1,10 @@
 # Professional Experience
 
-## Software Engineer – Genesys Cloud
+## Incoming Software Development Engineer, AI/ML – Genesys Cloud (WEM)
+
+Natalia accepted an internal offer to transition into the WEM AI/ML engineering team, effective January 1, 2027. As of December 2026, this is an incoming role; do not describe future responsibilities or achievements as completed work. The start date alone does not establish accomplishments in the new role.
+
+## Software Engineer – Genesys Cloud (May 2024–December 2026)
 
 Genesys Cloud is a large-scale global communications platform supporting millions of users and organizations worldwide. My work focuses on building distributed systems that power telephony services, partner integrations, and internal operational tooling.
 
@@ -56,13 +60,26 @@ Monitoring and alerting were integrated through **SumoLogic**, enabling engineer
 
 Designed and implemented an **operation-tracking database** used to analyze failures in large batch workflows.
 
-Results are surfaced through an internal web dashboard used by over **50 engineering teams**, improving debugging efficiency and making it easier to identify workflow failures or processing discrepancies.
+Results are surfaced through an internal web dashboard used by **10+ engineering teams**, improving debugging efficiency and making it easier to identify workflow failures or processing discrepancies.
 
 Technologies used:
 
 - Java backend services
 - Ember.js frontend
 - SQL databases
+
+### Updated CV Impact
+
+The operations-tracking tool reduced incident resolution time by 80%. Natalia also consolidated seven legacy services into a global call management platform, building six Spring Boot microservices, a React interface, multi-region CloudFormation infrastructure, Route 53 latency configurations, and Jenkins/GrandCentral CI/CD pipelines. Disaster recovery supported three telecommunications carriers across 15 AWS regions.
+
+### Earlier Roles
+
+- Genesys Cloud Software Engineer Intern: May–August 2023 and January–May 2024. Built full-stack trunk-data debugging tools, improving troubleshooting speed by 30%, and REST APIs to retrieve and transform DynamoDB data (Spring Boot, Ember.js).
+- Grinnell College ITS Service Desk Technical Assistant: February–May 2023. Handled software and hardware requests through ServiceNow.
+- Blank Park Zoo SLWS Fellow: February–June 2023. Supported Plant.Grow.Fly pollinator conservation through educational social media and newsletter content.
+- Grinnell College Computer Science Tutor: August–December 2022. Helped students with Scheme, C, Java, debugging, and algorithmic efficiency.
+- Grinnell College SGA Technical Advisor: September 2021–May 2022. Maintained websites, servers, and applications and coordinated with campus IT.
+- ITPro Services Administrative Manager: August 2019–June 2020. Managed payment schedules and tax documents and coordinated Scrum teams and staff training.
 
 ### Production Ownership
 
